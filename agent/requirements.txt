@@ -1,0 +1,8 @@
+strands-agents[gemini]==1.63.0
+google-genai==2.34.0
+python-telegram-bot==22.8
+httpx==0.28.1
+python-dotenv==1.2.4
+pydantic==2.14.2
+starlette==1.10.0
+uvicorn==0.54.0

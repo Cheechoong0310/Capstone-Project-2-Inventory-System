@@ -1,0 +1,7 @@
+# Upload for Cloud Run builds. invoice/dist is git-ignored but MUST be uploaded (run invoice/build.sh first).
+.venv/
+.env
+tests/
+__pycache__/
+.pytest_cache/
+invoice/src/

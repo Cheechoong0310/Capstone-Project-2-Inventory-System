@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+/* Tokens the shadcn-style components reference (ring-ring, ring-offset-background).
+   Without them Tailwind v4 emits no ring colour, so keyboard focus was invisible. */
+@theme {
+  --color-ring: #dc2626;
+  --color-background: #ffffff;
+}
+
+/* Browser surfaces in the brand palette */
+::selection {
+  background-color: rgb(220 38 38 / 0.18);
+}
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: #dc2626;
+}
+table,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dialog open/close (Radix sets data-state). Opacity + scale only; no layout properties. */
+@keyframes dialog-overlay-in { from { opacity: 0; } }
+@keyframes dialog-overlay-out { to { opacity: 0; } }
+@keyframes dialog-content-in { from { opacity: 0; scale: 0.97; } }
+@keyframes dialog-content-out { to { opacity: 0; scale: 0.97; } }
+[data-dialog-overlay][data-state="open"] { animation: dialog-overlay-in 160ms cubic-bezier(0.16, 1, 0.3, 1); }
+[data-dialog-overlay][data-state="closed"] { animation: dialog-overlay-out 120ms ease-in; }
+[role="dialog"][data-state="open"] { animation: dialog-content-in 180ms cubic-bezier(0.16, 1, 0.3, 1); }
+[role="dialog"][data-state="closed"] { animation: dialog-content-out 120ms ease-in; }
+@media (prefers-reduced-motion: reduce) {
+  [role="dialog"][data-state],
+  [data-dialog-overlay][data-state] { animation-name: dialog-overlay-in; animation-duration: 120ms; }
+  [role="dialog"][data-state="closed"],
+  [data-dialog-overlay][data-state="closed"] { animation-name: dialog-overlay-out; }
+}
+
+/* Prevent mobile zoom on input focus */
+input,
+textarea,
+select {
+  font-size: 16px !important;
+}
+
+/* Mobile-specific: Ensure inputs don't cause zoom */
+@media screen and (max-width: 768px) {
+  input,
+  textarea,
+  select,
+  input[type="text"],
+  input[type="number"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="password"],
+  input[type="search"],
+  input[type="date"],
+  input[type="time"] {
+    font-size: 16px !important;
+  }
+}
+
+/* React Big Calendar Styles */
+.rbc-calendar {
+  font-family: inherit;
+}
+
+.rbc-header {
+  padding: 10px 3px;
+  font-weight: 600;
+  font-size: 14px;
+  color: #475569;
+}
+
+.rbc-today {
+  background-color: transparent;
+}
+
+/* Red circle highlight for today's date */
+.rbc-today-highlight .rbc-button-link {
+  background-color: #ef4444;
+  color: white;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.rbc-today-highlight {
+  background-color: transparent !important;
+}
+
+/* Hide dates outside current month */
+.rbc-off-range {
+  color: transparent !important;
+  pointer-events: none;
+}
+
+.rbc-off-range .rbc-button-link {
+  display: none;
+}
+
+.rbc-off-range-bg {
+  background-color: transparent;
+}
+
+/* Date cell styling - reduced height */
+.rbc-date-cell {
+  text-align: center;
+  padding: 6px 4px 2px 4px;
+  min-height: 70px;
+  position: relative;
+}
+
+.rbc-date-cell > a {
+  display: inline-block;
+}
+
+.rbc-month-row {
+  min-height: 70px;
+  max-height: 90px;
+}
+
+/* Make entire date cell clickable */
+.rbc-day-bg {
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.rbc-day-bg:hover {
+  background-color: #f8fafc;
+}
+
+/* Event container - position dots in absolute center */
+.rbc-row-content {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.rbc-row-segment {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: auto !important;
+  pointer-events: auto;
+}
+
+.rbc-event {
+  padding: 0;
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer;
+  position: relative;
+}
+
+.rbc-event:focus {
+  outline: none;
+}
+
+/* Style for event dots - center them in the cell */
+.rbc-events-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  min-height: 10px;
+}
+
+.rbc-toolbar button {
+  color: #475569;
+  border: 1px solid #e2e8f0;
+  background-color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.rbc-toolbar button:hover {
+  background-color: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.rbc-toolbar button.rbc-active {
+  background-color: #dc2626;
+  color: white;
+  border-color: #dc2626;
+}
+
+.rbc-toolbar button.rbc-active:hover {
+  background-color: #b91c1c;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .rbc-header {
+    padding: 8px 2px;
+    font-size: 12px;
+  }
+  
+  .rbc-date-cell {
+    padding: 4px 2px 2px 2px;
+    min-height: 60px;
+    position: relative;
+  }
+  
+  .rbc-month-row {
+    min-height: 60px;
+    max-height: 75px;
+  }
+  
+  .rbc-today-highlight .rbc-button-link {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+  }
+  
+  .rbc-month-view {
+    font-size: 12px;
+  }
+  
+  .rbc-day-bg + .rbc-day-bg {
+    border-left: 1px solid #e2e8f0;
+  }
+  
+  .rbc-month-row + .rbc-month-row {
+    border-top: 1px solid #e2e8f0;
+  }
+  
+  .rbc-events-container {
+    gap: 2px;
+  }
+}
